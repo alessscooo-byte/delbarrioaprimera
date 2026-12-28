@@ -1,0 +1,29 @@
+{
+ "name": "Del barrio a Primera",
+ "short_name": "Del barrio",
+ "description": "Funda tu club, arma tu directiva y sube desde Cuarta hasta Primera.",
+ "lang": "es-PE",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#04110a",
+ "theme_color": "#04110a",
+ "icons": [
+  {
+   "src": "icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icono-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
