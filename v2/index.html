@@ -2,27 +2,29 @@
 <html lang="es-PE">
 <head>
 <meta charset="utf-8">
-<title>Del barrio a Primera 2.0</title>
-<meta name="claude:search" content="Demo interactiva de un juego de fútbol donde cada club lo dirige gente real. Portal deportivo con partidos en vivo, tablas, copa, diario de noticias, mercado y página propia para cada club. Se navega con una barra inferior en el celular. Fondo verde con franjas, tarjetas redondeadas, reflectores y tribunas dibujadas con los colores de cada equipo.">
+<title>Del barrio a Primera 2.0 (vista privada)</title>
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="../icono-32.png">
+<link rel="stylesheet" href="estilo.css?v=1">
 </head>
 <body>
-<a class="salta" href="#inicio">Ir al inicio</a>
 <header id="cab"></header>
 <main id="app" tabindex="-1"></main>
 <footer id="pie"></footer>
-<nav id="barra" aria-label="Principal"></nav>
+<nav id="barra" aria-label="Principal" style="display:none"></nav>
 <dialog id="dlg"></dialog>
 <div id="avi" role="status" aria-live="polite"></div>
-<script src="datos.js"></script>
-<script src="nucleo.js"></script>
-<script src="comun.js"></script>
-<script src="portada.js"></script>
-<script src="club.js"></script>
-<script src="competiciones.js"></script>
-<script src="partido.js"></script>
-<script src="mercado.js"></script>
-<script src="arranque.js"></script>
+<script src="../supabase.js"></script>
+<script>
+// Vista privada: solo abre si el servidor confirma que la cuenta es de administrador.
+(()=>{
+const LISTA=['datos', 'nucleo', 'comun', 'portada', 'club', 'competiciones', 'partido', 'mercado', 'arranque'],sb=supabase.createClient('https://umrsupzfkdlidreavtcl.supabase.co','sb_publishable_yYnIaqK-I6d9pAgUIBMQtQ_pKrzIYWC'),q=i=>document.getElementById(i),app=q('app');
+const caja=h=>app.innerHTML='<div style="min-height:80dvh;display:grid;place-items:center;padding:20px"><div class="cj" style="width:min(100%,420px)"><img src="logo.svg" alt="" width="64" height="64" style="border-radius:14px;margin-bottom:16px">'+h+'</div></div>';
+function pide(){caja('<h1>Vista privada</h1><p class="mu" style="margin:8px 0 16px">Entra con tu cuenta de administrador del juego.</p><form id="fp"><label>Tu correo<input id="co" type="email" autocomplete="username" inputmode="email" required></label><label>Contraseña<input id="cl" type="password" autocomplete="current-password" required></label><button class="bt p" style="width:100%">Entrar</button><p id="ep" role="alert" style="color:var(--roj);margin:12px 0 0"></p></form>');q('fp').onsubmit=async v=>{v.preventDefault();const b=v.submitter,m=q('ep');b.disabled=true;m.textContent='';let error;try{({error}=await sb.auth.signInWithPassword({email:q('co').value.trim(),password:q('cl').value}))}catch(e){error=e}if(error){b.disabled=false;m.textContent=/invalid/i.test(error.message)?'El correo o la contraseña no coinciden.':'No se pudo entrar. Inténtalo otra vez.';return}mira()}}
+async function mira(){caja('<p style="margin:0">Revisando tu cuenta…</p>');try{const{data}=await sb.auth.getSession();if(!data.session)return pide();const r=await sb.rpc('mis_paises');if(r.error)throw r.error;if(r.data?.adm!==true){caja('<h1>Todavía no está abierta</h1><p class="mu" style="margin:8px 0 16px">Estamos probando la nueva versión. Pronto podrás verla.</p><a class="bt p" href="../">Volver</a>');return}window.V2={n:'Aless'};const p=await sb.from('perfiles').select('apodo').eq('id',data.session.user.id).maybeSingle();if(p.data?.apodo)window.V2.n=p.data.apodo;abre()}catch(e){caja('<h1>No hay conexión</h1><p class="mu" style="margin:8px 0 16px">No pudimos revisar tu cuenta.</p><button class="bt p" id="re">Reintentar</button>');q('re').onclick=mira}}
+function abre(){app.innerHTML='';q('barra').style.display='';for(const f of LISTA){const s=document.createElement('script');s.src=f+'.js?v=1';s.async=false;document.body.append(s)}}
+mira()})();
+</script>
 </body>
 </html>
