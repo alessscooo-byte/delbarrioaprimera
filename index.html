@@ -873,8 +873,7 @@ function asLis(j){const F=j.faltan;$('asl').innerHTML=`<p><b>Hoy marcaron ${+j.h
 // regalo de Año Nuevo: el jugador ya viene listo y el presidente elige el puesto
 let RG=null,RGT=0,RGP='',RGN=0;
 const RGI='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round"><path d="M3 8H21V12H3ZM5 12V21H19V12M12 8V21M12 8Q6 8 7 4.500T12 8Q18 8 17 4.500T12 8"/></svg>';
-async function rgTrae(){if(document.hidden||!D?.c||Date.now()-RGT<15000)return;RGT=Date.now();try{const r=await rpc('mi_regalo');if(r?.id!==RG?.id){RG=r;RGP='';RGN=0}rgPon()}catch(e){}}
-setInterval(rgTrae,20000);document.addEventListener('visibilitychange',rgTrae);
+async function rgTrae(){if(document.hidden||!D?.c||Date.now()-RGT<600000)return;RGT=Date.now();try{const r=await rpc('mi_regalo');if(r?.id!==RG?.id){RG=r;RGP='';RGN=0}rgPon()}catch(e){}}
 function rgPon(){if(!RG){$('rgb')?.remove();return}if($('rgl'))return;const viv=document.querySelector('.enj')&&!PT?.fin;if(viv||RGN){if(!$('rgb')){document.body.insertAdjacentHTML('beforeend',`<button id="rgb">${RGI}Tienes un regalo</button>`);$('rgb').onclick=rgAbre}return}rgAbre()}
 function rgAbre(){$('rgb')?.remove();$('rgl')?.remove();const g=RG,c=D.c;if(!g)return;const F=[['EI','DC','ED'],['MI','MCO','MD'],['MCD','MC'],['LI','DFC','LD'],['POR']];
 document.body.insertAdjacentHTML('beforeend',`<div id="rgl" role="dialog" aria-modal="true" aria-labelledby="rgh"><div class="rgc"><span class="rgk">${RGI}Regalo de Año Nuevo</span><h2 id="rgh">¡Feliz Año Nuevo, ${esc(c.nombre)}!</h2><p>Del barrio a Primera te regala un refuerzo. Elige en qué puesto va a jugar.</p>
